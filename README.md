@@ -39,7 +39,7 @@ Open http://localhost:3004. For a production build, run `npm run build` and `npm
 
 The key stays server-side. The API uses GET requests to the Qloo API host with the X-Api-Key header. Never add the key to NEXT_PUBLIC variables or source control. On Vercel, configure QLOO_KEY in the project's server environment. The website and server API deploy together from the web directory.
 
-Location fallback sends the submitted location text to Open-Meteo's geocoding API. Location facts are based on [GeoNames](https://www.geonames.org/) and displayed with attribution. Geocoding responses are cached for up to 24 hours. Coordinates bypass name lookup. The hackathon demo uses Open-Meteo's [free non-commercial API](https://open-meteo.com/en/terms); a commercial deployment can configure GEOCODING_API_KEY to use its commercial geocoding endpoint. [Geocoding API documentation](https://open-meteo.com/en/docs/geocoding-api).
+Location fallback sends the submitted location text to Open-Meteo's geocoding API. Location facts are based on [GeoNames](https://www.geonames.org/) and displayed with attribution. Geocoding responses are cached for up to 24 hours. Coordinates bypass name lookup. The demo uses Open-Meteo's [free non-commercial API](https://open-meteo.com/en/terms); a commercial deployment can configure GEOCODING_API_KEY to use its commercial geocoding endpoint. [Geocoding API documentation](https://open-meteo.com/en/docs/geocoding-api).
 
 ## Use as an agent tool
 
