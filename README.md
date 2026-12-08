@@ -2,7 +2,7 @@
 
 Find the businesses that belong. PerfectMix turns a neighborhood and a vacant retail space into an evidence-backed leasing research scenario.
 
-Built for the Qloo Agentic Hackathon. MIT licensed.
+MIT licensed.
 
 [Open the live app](https://perfectmix.vercel.app) · [Agent tool schema](https://perfectmix.vercel.app/api/tool)
 
@@ -21,7 +21,7 @@ To try it, keep the Williamsburg example and select **Find my perfect mix**. Ope
 - Test an optional business idea through Qloo semantic tag search. The report shows exactly how the description was interpreted.
 - When cultural evidence is insufficient, return a map link, verified geographic facts where available, available Qloo places, and unranked business-format footprints. Missing affinities remain null and no tenant recommendation is generated.
 
-All cultural evidence comes from the live Qloo hackathon API. There is no hardcoded neighborhood demo, invented affinity, random rent estimate, or fabricated LLM comparison. The research workflow adapts to coverage and to the selected shortlist. It uses Qloo tools and a deterministic constraint planner; it does not currently use an LLM.
+All cultural evidence comes from the live Qloo API. There is no hardcoded neighborhood demo, invented affinity, random rent estimate, or fabricated LLM comparison. The research workflow adapts to coverage and to the selected shortlist. It uses Qloo tools and a deterministic constraint planner; it does not currently use an LLM.
 
 ## Run locally
 
@@ -31,13 +31,13 @@ Node.js 22.18+ recommended.
 cd web
 npm ci
 cp .env.example .env.local
-# Put your Qloo hackathon key in .env.local.
+# Put your Qloo API key in .env.local.
 npm run dev
 ```
 
 Open http://localhost:3004. For a production build, run `npm run build` and `npm start`.
 
-The key stays server-side. The API uses GET requests to https://hackathon.api.qloo.com with the X-Api-Key header. Never add the key to NEXT_PUBLIC variables or source control. On Vercel, configure QLOO_KEY in the project's server environment. The website and server API deploy together from the web directory.
+The key stays server-side. The API uses GET requests to the Qloo API host with the X-Api-Key header. Never add the key to NEXT_PUBLIC variables or source control. On Vercel, configure QLOO_KEY in the project's server environment. The website and server API deploy together from the web directory.
 
 Location fallback sends the submitted location text to Open-Meteo's geocoding API. Location facts are based on [GeoNames](https://www.geonames.org/) and displayed with attribution. Geocoding responses are cached for up to 24 hours. Coordinates bypass name lookup. The hackathon demo uses Open-Meteo's [free non-commercial API](https://open-meteo.com/en/terms); a commercial deployment can configure GEOCODING_API_KEY to use its commercial geocoding endpoint. [Geocoding API documentation](https://open-meteo.com/en/docs/geocoding-api).
 
@@ -99,4 +99,3 @@ Planner checks cover area and rent conservation, unit limits, focus, missing aff
 - web/components/PerfectMixApp.tsx — responsive research workspace
 - tests/planner.test.mjs — decision constraints
 
-Documentation: https://docs.qloo.com/reference/qloo-llm-hackathon-developer-guide
